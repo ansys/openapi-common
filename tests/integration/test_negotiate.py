@@ -67,14 +67,13 @@ async def get_test_api(request: Request):
     return {"msg": "OK"}
 
 
-@custom_test_app.get("/")
-async def get_none(request: Request):
-    validate_user_principal(request, TEST_PRINCIPAL)
-
-
-def run_server():
+def run_server(valid_principal=TEST_PRINCIPAL):
     # Function is only executed if testing in Linux
     from asgi_gssapi import SPNEGOAuthMiddleware
+
+    @custom_test_app.get("/")
+    async def get_none(request: Request):
+        validate_user_principal(request, valid_principal)
 
     authenticated_app = SPNEGOAuthMiddleware(custom_test_app, hostname="test-server")
     uvicorn.run(authenticated_app, port=TEST_PORT)
@@ -140,30 +139,13 @@ class TestNegotiate:
 class TestNegotiateFailures:
     @pytest.fixture(autouse=True)
     def server(self):
-        # Stash the original routes
-        original_routes = custom_test_app.router.routes
-
-        # Remove all the routes (a bit drastic)
-        custom_test_app.router.routes = []
-
-        @custom_test_app.get("/")
-        async def get_forbidden(request: Request):
-            validate_user_principal(request, "otheruser@EXAMPLE.COM")
-
-        proc = Process(target=run_server, args=(), daemon=True)
+        proc = Process(target=run_server, args=("otheruser@EXAMPLE.COM",), daemon=True)
         proc.start()
         yield
         proc.terminate()
         while proc.is_alive():
             sleep(1)
 
-        # Restore the original routes
-        custom_test_app.router.routes = original_routes
-
-    @pytest.mark.xfail(
-        sys.version_info[:2] in ((3, 14), (3, 15)),
-        reason="Unexpectedly returns 200 with unauthorized user on Python 3.14 and 3.15",
-    )
     def test_bad_principal_returns_403(self):
         client_factory = ApiClientFactory(TEST_URL, SessionConfiguration())
         with pytest.raises(ApiConnectionException) as excinfo:
