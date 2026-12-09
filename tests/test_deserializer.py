@@ -269,7 +269,9 @@ class TestDeserializeModels:
     def test_model_round_trip(self, deserializer):
         from . import models
 
-        model_instance = models.ExampleModel("foo", 3, False, ["It's", "a", "list"])
+        model_instance = models.ExampleModel(
+            string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+        )
         model_dict = {
             "Boolean": False,
             "Integer": 3,
@@ -297,7 +299,9 @@ class TestDeserializeModels:
     def test_model_with_discriminator(self, deserializer):
         from . import models
 
-        model_instance = models.ExampleModel("foo", 3, False, ["It's", "a", "list"])
+        model_instance = models.ExampleModel(
+            string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+        )
         model_dict = {
             "Boolean": False,
             "Integer": 3,
@@ -333,11 +337,11 @@ class TestDeserializeModels:
 
 
 class TestDeserializeEnums:
-    def test_enum_model_returns_constant_value(self, deserializer):
+    def test_enum_model_returns_enum_member(self, deserializer):
         from . import models
 
         result = deserializer.deserialize("Good", "ExampleModelWithEnum")
-        assert result == models.ExampleModelWithEnum().GOOD
+        assert result == models.ExampleModelWithEnum.GOOD
 
     def test_string_enum(self, deserializer):
         from . import models
@@ -351,7 +355,7 @@ class TestDeserializeEnums:
 
         result = deserializer.deserialize(200, "ExampleIntEnum")
         assert isinstance(result, models.ExampleIntEnum)
-        assert result == models.ExampleIntEnum._200
+        assert result == models.ExampleIntEnum.POS_200
 
     @pytest.mark.parametrize(
         ["value", "target_enum", "expected_error_msg"],

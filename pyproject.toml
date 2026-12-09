@@ -93,6 +93,8 @@ exclude = ["doc/source"]
 [tool.ruff.lint.per-file-ignores]
 # Ignore `F401` (unused imports) in all `__init__.py` files.
 "__init__.py" = ["F401"]
+# Preserve generated typing annotations and class metadata.
+"tests/models/*.py" = ["RUF012", "UP045"]
 
 [tool.coverage.run]
 omit = [

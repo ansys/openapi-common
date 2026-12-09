@@ -106,10 +106,10 @@ class TestNegotiate:
         from .. import models
 
         deserialized_response = models.ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "yellow", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "yellow", "green"],
+            boolean=False,
         )
 
         resource_path = "/models/{ID}"

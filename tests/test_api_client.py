@@ -205,7 +205,9 @@ class TestSerialization:
         from . import models
 
         self._client.setup_client(models)
-        model_instance = models.ExampleModel("foo", 3, False, ["It's", "a", "list"])
+        model_instance = models.ExampleModel(
+            string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+        )
         model_dict = {
             "Boolean": False,
             "Integer": 3,
@@ -219,7 +221,9 @@ class TestSerialization:
         from . import models
 
         self._client.setup_client(models)
-        model_instance = models.ExampleModel("foo", None, False, None)
+        model_instance = models.ExampleModel(
+            string="foo", integer=None, boolean=False, list_of_strings=None
+        )
         model_dict = {
             "Boolean": False,
             "Integer": None,
@@ -233,7 +237,7 @@ class TestSerialization:
         from . import models
 
         self._client.setup_client(models)
-        model_instance = models.ExampleModel(int_property=3, list_property=["It's", "a", "list"])
+        model_instance = models.ExampleModel(integer=3, list_of_strings=["It's", "a", "list"])
         model_dict = {
             "Integer": 3,
             "ListOfStrings": ["It's", "a", "list"],
@@ -245,7 +249,7 @@ class TestSerialization:
         from . import models
 
         self._client.setup_client(models)
-        model_instance = models.ExampleModel(int_property=None, list_property=["It's", "a", "list"])
+        model_instance = models.ExampleModel(integer=None, list_of_strings=["It's", "a", "list"])
         model_dict = {
             "Integer": None,
             "ListOfStrings": ["It's", "a", "list"],
@@ -257,7 +261,7 @@ class TestSerialization:
         from . import models
 
         self._client.setup_client(models)
-        model_instance = models.ExampleModelWithEnum().GOOD
+        model_instance = models.ExampleModelWithEnum.GOOD
         model_value = "Good"
         serialized_model = self._client.sanitize_for_serialization(model_instance)
         assert serialized_model == model_value
@@ -345,7 +349,9 @@ class TestResponseParsing:
             "ListOfStrings": ["It's", "a", "list"],
             "Boolean": False,
         }
-        expected = models.ExampleModel("foo", 3, False, ["It's", "a", "list"])
+        expected = models.ExampleModel(
+            string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+        )
         response = self.create_response(api_response)
         result = self._client.deserialize(response, "ExampleModel")
         assert isinstance(result, models.ExampleModel)
@@ -580,10 +586,10 @@ class TestResponseHandling:
         from tests.models import ExampleModel
 
         upload_data = ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "green"],
+            boolean=False,
         )
 
         created_id = str(uuid.uuid4())
@@ -618,10 +624,10 @@ class TestResponseHandling:
         from tests.models import ExampleModel
 
         upload_data = ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "green"],
+            boolean=False,
         )
 
         with requests_mock.Mocker() as m:
@@ -649,10 +655,10 @@ class TestResponseHandling:
         from tests.models import ExampleModel
 
         upload_data = ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "green"],
+            boolean=False,
         )
 
         with requests_mock.Mocker() as m:
@@ -692,10 +698,10 @@ class TestResponseHandling:
         from tests.models import ExampleModel
 
         upload_data = ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "green"],
+            boolean=False,
         )
 
         with requests_mock.Mocker() as m:
@@ -901,10 +907,10 @@ class TestResponseHandling:
         from .models import ExampleModel
 
         deserialized_response = ExampleModel(
-            string_property="new_model",
-            int_property=1,
-            list_property=["red", "yellow", "green"],
-            bool_property=False,
+            string="new_model",
+            integer=1,
+            list_of_strings=["red", "yellow", "green"],
+            boolean=False,
         )
 
         def content_json_matcher(request: _RequestObjectProxy):

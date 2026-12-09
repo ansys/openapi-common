@@ -30,25 +30,27 @@ class TestToDict:
         ["model_instance", "expected_dict"],
         [
             (
-                models.ExampleModel("foo", 3, False, ["It's", "a", "list"]),
+                models.ExampleModel(
+                    string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+                ),
                 {
-                    "string_property": "foo",
-                    "int_property": 3,
-                    "bool_property": False,
-                    "list_property": ["It's", "a", "list"],
+                    "string": "foo",
+                    "integer": 3,
+                    "boolean": False,
+                    "list_of_strings": ["It's", "a", "list"],
                 },
             ),
-            (models.ExampleBaseModel("foo"), {"model_type": "foo"}),
+            (models.ExampleBaseModel(model_type="foo"), {"model_type": "foo"}),
         ],
     )
     def test_model_to_dict(self, model_instance, expected_dict):
         assert model_instance.to_dict() == expected_dict
 
 
-expected_str_model = """{'bool_property': False,
- 'int_property': 3,
- 'list_property': ["It's", 'a', 'list'],
- 'string_property': 'foo'}"""
+expected_str_model = """{'boolean': False,
+ 'integer': 3,
+ 'list_of_strings': ["It's", 'a', 'list'],
+ 'string': 'foo'}"""
 
 
 class TestToStr:
@@ -56,10 +58,12 @@ class TestToStr:
         ["model_instance", "expected_result"],
         [
             (
-                models.ExampleModel("foo", 3, False, ["It's", "a", "list"]),
+                models.ExampleModel(
+                    string="foo", integer=3, boolean=False, list_of_strings=["It's", "a", "list"]
+                ),
                 expected_str_model,
             ),
-            (models.ExampleBaseModel("foo"), "{'model_type': 'foo'}"),
+            (models.ExampleBaseModel(model_type="foo"), "{'model_type': 'foo'}"),
         ],
     )
     def test_model_to_str(self, model_instance, expected_result):
