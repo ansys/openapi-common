@@ -58,7 +58,7 @@ Dependencies
 ------------
 .. readme_software_requirements
 
-The ``ansys.openapi.common`` package currently supports Python version 3.10 through 3.14.
+The ``ansys.openapi.common`` package currently supports Python version 3.12 through 3.15.
 
 .. readme_software_requirements_end
 
