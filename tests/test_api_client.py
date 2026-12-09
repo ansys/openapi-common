@@ -257,15 +257,6 @@ class TestSerialization:
         serialized_model = self._client.sanitize_for_serialization(model_instance)
         assert serialized_model == model_dict
 
-    def test_serialize_enum_model(self):
-        from . import models
-
-        self._client.setup_client(models)
-        model_instance = models.ExampleModelWithEnum.GOOD
-        model_value = "Good"
-        serialized_model = self._client.sanitize_for_serialization(model_instance)
-        assert serialized_model == model_value
-
     def test_serialize_enum(self):
         from . import models
 

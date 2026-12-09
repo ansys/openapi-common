@@ -41,7 +41,6 @@ from .example_enum import ExampleEnum
 from .example_exception import ExampleException
 from .example_int_enum import ExampleIntEnum
 from .example_model import ExampleModel
-from .example_model_with_enum import ExampleModelWithEnum
 
 
 __all__ = [
@@ -53,5 +52,4 @@ __all__ = [
     "ExampleException",
     "ExampleIntEnum",
     "ExampleModel",
-    "ExampleModelWithEnum",
 ]

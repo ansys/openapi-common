@@ -337,12 +337,6 @@ class TestDeserializeModels:
 
 
 class TestDeserializeEnums:
-    def test_enum_model_returns_enum_member(self, deserializer):
-        from . import models
-
-        result = deserializer.deserialize("Good", "ExampleModelWithEnum")
-        assert result == models.ExampleModelWithEnum.GOOD
-
     def test_string_enum(self, deserializer):
         from . import models
 

@@ -63,7 +63,7 @@ formatting and license-header hooks. The Ruff version is pinned only in
     uvx pre-commit run --files tests\models\__init__.py `
         tests\models\example_base_model.py tests\models\example_model.py `
         tests\models\example_exception.py tests\models\example_enum.py `
-        tests\models\example_int_enum.py tests\models\example_model_with_enum.py
+        tests\models\example_int_enum.py
     uv run --frozen pytest -q tests --ignore=tests\integration
 
 Run pre-commit again if the first pass modifies generated files. The second

@@ -51,6 +51,3 @@ components:
     ExampleIntEnum:
       type: integer
       enum: [200, 404]
-    ExampleModelWithEnum:
-      type: string
-      enum: [Excellent, Good, Acceptable, Poor]
