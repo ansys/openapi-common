@@ -1,0 +1,101 @@
+name: Regenerate test bindings
+
+on:
+  workflow_dispatch:
+    inputs:
+      template_version:
+        description: Published pyansys-swagger-codegen version (blank uses pom.xml)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: regenerate-test-bindings
+  cancel-in-progress: false
+
+jobs:
+  regenerate:
+    name: Regenerate models and open a pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check required secrets
+        env:
+          REPO_USER: ${{ secrets.REPO_USER }}
+          REPO_TOKEN: ${{ secrets.REPO_TOKEN }}
+          PYANSYS_CI_BOT_TOKEN: ${{ secrets.PYANSYS_CI_BOT_TOKEN }}
+        run: |
+          for secret in REPO_USER REPO_TOKEN PYANSYS_CI_BOT_TOKEN; do
+            if [[ -z "${!secret}" ]]; then
+              echo "::error::Required secret is missing: ${secret}"
+              exit 1
+            fi
+          done
+
+      - name: Checkout default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6.3.0
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: maven
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          python-version: '3.13'
+
+      - name: Generate models from the registry template
+        env:
+          SERVER_USERNAME: ${{ secrets.REPO_USER }}
+          SERVER_PASSWORD: ${{ secrets.REPO_TOKEN }}
+          TEMPLATE_VERSION: ${{ inputs.template_version }}
+        run: |
+          args=()
+          if [[ -n "$TEMPLATE_VERSION" ]]; then
+            if [[ ! "$TEMPLATE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-SNAPSHOT)?$ ]]; then
+              echo "::error::Template version must be X.Y.Z or X.Y.Z-SNAPSHOT"
+              exit 1
+            fi
+            args+=("-Dswagger-template-version=$TEMPLATE_VERSION")
+          fi
+          mvn --batch-mode --update-snapshots -s .m2/settings.xml "${args[@]}" generate-sources
+          cp target/generated-test-bindings/src/tests/models/*.py tests/models/
+
+      - name: Format and lint generated models
+        run: |
+          uvx ruff==0.17.6 check --fix tests/models
+          uvx ruff==0.17.6 format tests/models
+          # The license-header hook modifies newly generated files on its first pass.
+          uvx pre-commit run --files tests/models/*.py ||
+            uvx pre-commit run --files tests/models/*.py
+
+      - name: Test regenerated models
+        run: uv run --frozen pytest -q tests --ignore=tests/integration
+
+      - name: Open or update regeneration pull request
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8.1.3
+        with:
+          token: ${{ secrets.PYANSYS_CI_BOT_TOKEN }}
+          base: ${{ github.event.repository.default_branch }}
+          branch: maint/regenerate-example-models
+          add-paths: tests/models/*.py
+          commit-message: Regenerate example test bindings
+          title: Regenerate example test bindings
+          body: |
+            Regenerates the static test models from `tests/files/example-models.yaml`
+            using the registry template configured in `pom.xml` or the workflow input.
+
+            Template override: `${{ inputs.template_version || 'pom.xml default' }}`
+
+            Applies Ruff formatting, repository hooks, and the unit test suite before
+            opening this pull request.
+
+            Relates to #1121.
