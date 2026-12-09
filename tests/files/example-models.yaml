@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: OpenAPI Common test models
+  version: 1.0.0
+paths: {}
+components:
+  schemas:
+    ExampleBaseModel:
+      type: object
+      properties:
+        modelType:
+          type: string
+      discriminator:
+        propertyName: modelType
+        mapping:
+          ExampleModel: "#/components/schemas/ExampleModel"
+    ExampleModel:
+      type: object
+      properties:
+        String:
+          type: string
+          nullable: true
+        Integer:
+          type: integer
+          nullable: true
+        Boolean:
+          type: boolean
+          nullable: true
+        ListOfStrings:
+          type: array
+          nullable: true
+          items:
+            type: string
+    ExampleException:
+      type: object
+      properties:
+        ExceptionText:
+          type: string
+          nullable: true
+        ExceptionCode:
+          type: integer
+          nullable: true
+        StackTrace:
+          type: array
+          nullable: true
+          items:
+            type: string
+    ExampleEnum:
+      type: string
+      enum: [Excellent, Good, Acceptable, Poor]
+    ExampleIntEnum:
+      type: integer
+      enum: [200, 404]
