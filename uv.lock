@@ -47,7 +47,7 @@ wheels = [
 
 [[package]]
 name = "ansys-openapi-common"
-version = "2.5.0.dev0"
+version = "2.5.0"
 source = { editable = "." }
 dependencies = [
     { name = "pyparsing" },
