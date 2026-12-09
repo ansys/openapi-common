@@ -71,9 +71,7 @@ jobs:
 
       - name: Format and lint generated models
         run: |
-          uvx ruff==0.17.6 check --fix tests/models
-          uvx ruff==0.17.6 format tests/models
-          # The license-header hook modifies newly generated files on its first pass.
+          # Formatting, lint fixes, and license headers can modify generated files.
           uvx pre-commit run --files tests/models/*.py ||
             uvx pre-commit run --files tests/models/*.py
 

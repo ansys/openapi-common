@@ -55,17 +55,19 @@ The template does not yet emit Ruff-compliant typing and metadata annotations
 (``Optional`` annotations) and ``RUF012`` (mutable class metadata) only for
 ``tests/models/*.py`` so these generated annotations need no manual edits.
 Formatting and other lint checks remain enabled. Apply the repository's
-formatting and license-header hooks:
+formatting and license-header hooks. The Ruff version is pinned only in
+``.pre-commit-config.yaml``; its ``ruff-check`` hook applies automatic fixes:
 
 .. code-block:: powershell
 
-    uvx ruff==0.17.6 check --fix tests\models
-    uvx ruff==0.17.6 format tests\models
     uvx pre-commit run --files tests\models\__init__.py `
         tests\models\example_base_model.py tests\models\example_model.py `
         tests\models\example_exception.py tests\models\example_enum.py `
         tests\models\example_int_enum.py tests\models\example_model_with_enum.py
     uv run --frozen pytest -q tests --ignore=tests\integration
+
+Run pre-commit again if the first pass modifies generated files. The second
+pass must succeed before committing or opening a pull request.
 
 Do not copy the generated package configuration or generated test suite over
 this repository. Only the models and their package initializer are used here.
