@@ -69,7 +69,7 @@ jobs:
     strategy:
        matrix:
            os: [ubuntu-latest, windows-latest]
-           python-version: ['3.12', '3.13', '3.14']
+           python-version: ['3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: ansys/actions/build-wheelhouse@06390ed64756cfc992121a6d6626a811e352c0e9  # v11.2.1
         with:
@@ -111,6 +111,7 @@ jobs:
           - '{"name": "3.12", "hash": "0d0db5b17f11b1b7d1aafa74ceadaa64ba0944b267ff6fc22008a197acd6b9ad"}'  # 3.12.15 - trixie
           - '{"name": "3.13", "hash": "bf756c962c5d29f6fe30dbf70c692b1e978c272619e8f1096e1d697934c662bf"}'  # 3.13.17 - trixie
           - '{"name": "3.14", "hash": "2c90493710bd462e097441e60b0218430d8f7e2b46779bfca3742b2efd386feb"}'  # 3.14.9 - trixie
+          - '{"name": "3.15", "hash": "ee8b60935c5e58d02d184452984130b065d501899cb536e94bdde63ba4810932"}'  # 3.15.0 - trixie
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
