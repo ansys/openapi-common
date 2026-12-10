@@ -11,6 +11,22 @@ See `CHANGELOG.md <https://github.com/ansys/openapi-common/blob/main/CHANGELOG.m
 
 .. towncrier release notes start
 
+`2.5.1 <https://github.com/ansys/openapi-common/releases/tag/v2.5.1>`_ - December 10, 2026
+==========================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Prepare release 2.5.1
+          - `#1258 <https://github.com/ansys/openapi-common/pull/1258>`_
+
+
 `2.5.0 <https://github.com/ansys/openapi-common/releases/tag/v2.5.0>`_ - December 09, 2026
 ==========================================================================================
 
