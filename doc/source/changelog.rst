@@ -11,6 +11,122 @@ See `CHANGELOG.md <https://github.com/ansys/openapi-common/blob/main/CHANGELOG.m
 
 .. towncrier release notes start
 
+`2.5.0 <https://github.com/ansys/openapi-common/releases/tag/v2.5.0>`_ - December 09, 2026
+==========================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Added
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Add upfront OIDC provider configuration via with_oidc()
+          - `#1087 <https://github.com/ansys/openapi-common/pull/1087>`_
+
+        * - Extract serializer and deserializer from ApiClient
+          - `#1089 <https://github.com/ansys/openapi-common/pull/1089>`_
+
+        * - Fix ruff 0.16.0 failures
+          - `#1118 <https://github.com/ansys/openapi-common/pull/1118>`_
+
+
+  .. tab-item:: Fixed
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Add default Content-Type when body is serialized to JSON
+          - `#999 <https://github.com/ansys/openapi-common/pull/999>`_
+
+        * - Fix tests when run with pytest 9.1
+          - `#1086 <https://github.com/ansys/openapi-common/pull/1086>`_
+
+        * - Fix CaseInsensitiveOrderedDict pop behavior with missing key and no default value
+          - `#1119 <https://github.com/ansys/openapi-common/pull/1119>`_
+
+
+  .. tab-item:: Documentation
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Chore: update CHANGELOG for v2.4.0
+          - `#987 <https://github.com/ansys/openapi-common/pull/987>`_
+
+        * - Update links in CHANGELOG.md
+          - `#989 <https://github.com/ansys/openapi-common/pull/989>`_
+
+        * - Chore: update CHANGELOG for v2.4.1
+          - `#1185 <https://github.com/ansys/openapi-common/pull/1185>`_
+
+        * - Chore: update CHANGELOG for v2.4.2
+          - `#1245 <https://github.com/ansys/openapi-common/pull/1245>`_
+
+        * - Remove spurious changelog fragment
+          - `#1256 <https://github.com/ansys/openapi-common/pull/1256>`_
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump version number on main branch
+          - `#988 <https://github.com/ansys/openapi-common/pull/988>`_
+
+        * - Fix mpypy 1.20.0 typehints
+          - `#1029 <https://github.com/ansys/openapi-common/pull/1029>`_
+
+        * - Require Python 3.12+
+          - `#1201 <https://github.com/ansys/openapi-common/pull/1201>`_
+
+        * - Add Python 3.15 support
+          - `#1251 <https://github.com/ansys/openapi-common/pull/1251>`_
+
+        * - Prepare 2.5.0 release
+          - `#1254 <https://github.com/ansys/openapi-common/pull/1254>`_
+
+
+  .. tab-item:: Maintenance
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Chore: Update missing or outdated files
+          - `#1079 <https://github.com/ansys/openapi-common/pull/1079>`_, `#1128 <https://github.com/ansys/openapi-common/pull/1128>`_
+
+        * - Update ansys actions to 10.3.6
+          - `#1129 <https://github.com/ansys/openapi-common/pull/1129>`_
+
+        * - Add dependency group to dependabot config
+          - `#1156 <https://github.com/ansys/openapi-common/pull/1156>`_
+
+        * - Update Docker image hashes in CI/CD workflow
+          - `#1203 <https://github.com/ansys/openapi-common/pull/1203>`_
+
+        * - Manually update setup-uv and ansys actions
+          - `#1204 <https://github.com/ansys/openapi-common/pull/1204>`_
+
+        * - Chore: add dependabot pre-commit configuration
+          - `#1217 <https://github.com/ansys/openapi-common/pull/1217>`_
+
+        * - Ci: Freeze hook versions in the \`\`.pre-commit-config.yaml\`\` file
+          - `#1246 <https://github.com/ansys/openapi-common/pull/1246>`_
+
+        * - Fix Kerberos test fixture under forkserver
+          - `#1252 <https://github.com/ansys/openapi-common/pull/1252>`_
+
+        * - Refresh test bindings and add manual regeneration workflow
+          - `#1253 <https://github.com/ansys/openapi-common/pull/1253>`_
+
+
 `2.4.2 <https://github.com/ansys/openapi-common/releases/tag/v2.4.2>`_ - November 26, 2026
 ==========================================================================================
 
